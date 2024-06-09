@@ -1,37 +1,41 @@
 # Palyul
 
-#### 介绍
-A GUI word cloud generator that simply wraps wordcloud library.
+## 介绍
 
-#### 软件架构
-软件架构说明
+Palyul（白玉）是一个简单包装了Python wordcloud库的有GUI的词云生成器。
 
 
-#### 安装教程
+
+## 安装教程
+
+### 方式一：执行Python代码
+
+下载本项目仓库中源代码文件，使用Python解释器运行即可。
+
+```
+python3 main.py
+```
+
+你可能需要手动安装以下第三方库：
+
+- wordcloud
+- ttkbootstrap
+- jieba
+
+
+### 方式二：使用打包好的可执行文件
+
+本项目使用pyinstaller打包生成了Windows可执行文件，在项目仓库[executable目录](https://gitee.com/coinchiang/palyul/edit/master/executable)下。
+
+你可以下载使用，但它体积较大。
+
+## 使用说明
 
 1.  xxxx
 2.  xxxx
 3.  xxxx
 
-#### 使用说明
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
 
 
-#### 特技
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+
