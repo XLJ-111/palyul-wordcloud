@@ -25,7 +25,7 @@ python3 main.py
 
 ### 方式二：使用打包好的可执行文件
 
-本项目使用pyinstaller打包生成了Windows可执行文件，在项目仓库[executable目录](https://gitee.com/coinchiang/palyul/edit/master/executable)下。
+本项目使用pyinstaller打包生成了Windows可执行文件，你可以在[这里](https://www.alipan.com/s/ViJug6CML5D)下载。
 
 打包的可执行文件无需安装，体积较大。你需要Windows 10及以上系统来运行它。
 
