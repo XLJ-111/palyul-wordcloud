@@ -1,5 +1,6 @@
 import ttkbootstrap as ttk
 import os
+import threading
 from tkinter import filedialog
 from ttkbootstrap import font
 from ttkbootstrap.toast import ToastNotification
@@ -160,10 +161,10 @@ class App(ttk.Window):
         self.checkRepeat = ttk.Checkbutton(self.frameMain, text='RGBA', bootstyle='secondary', onvalue=True, offvalue=False, variable=self.rgba, command=self.onCheckRGBA)
         self.checkRepeat.grid(row=12, column=3, pady=10)
 
-        # self.processBar = ttk.Progressbar(self.frameMain, mode='indeterminate', bootstyle='secondary-striped')
-        # self.processBar.grid(row=12, column=3, pady=10)
+        self.processBar = ttk.Progressbar(self.frameMain, mode='indeterminate', bootstyle='secondary-striped')
+        self.processBar.grid(row=13, column=0, columnspan=2, pady=10)
 
-        ttk.Button(self.frameMain, text='Generate', bootstyle='secondary', command=self.onGenerate).grid(row=13, column=0, columnspan=4, pady=(10, 15))
+        ttk.Button(self.frameMain, text='Generate', bootstyle='secondary', command=self.onGenerate).grid(row=13, column=2, columnspan=2, pady=(10, 15))
             
 
     def onShowAbout(self):
@@ -207,7 +208,24 @@ class App(ttk.Window):
             self.mask.set(filename)
 
     def onGenerate(self):
-        # self.processBar.start()
+        options = self.getOptions()
+        if options == None:
+            self.notice('🤦‍♀️', 'Something went wrong')
+            return
+        self.processBar.start()
+        generateThread = threading.Thread(target=self.controller.generateWC, args=(options, ))
+        generateThread.start()
+        self.monitor(generateThread)
+
+    def monitor(self, thread : threading.Thread):
+        if thread.is_alive():
+            self.after(100, lambda: self.monitor(thread))
+        else:
+            self.refreshDisplay(getPyinstallerFilePath('resource/img/display.png'))
+            self.menuBar.entryconfigure(1, state=ttk.ACTIVE)
+            self.processBar.stop()
+
+    def getOptions(self):
         options = Options()
         options.Chinese = True if self.language.get() == 'Chinese' else False
         options.repeat = self.repeat.get()
@@ -223,8 +241,7 @@ class App(ttk.Window):
         if self.text.get():
             self.controller.setText(options, self.text.get())
         else:
-            self.notice('🤦‍♀️', 'Something went wrong')
-            return
+            return None
 
         try:
             if self.entries[2].get():
@@ -236,8 +253,7 @@ class App(ttk.Window):
             if self.entries[5].get():
                 options.maxWords = int(self.entries[5].get())
         except ValueError:
-            self.notice('🤦‍♀️', 'Something went wrong')
-            return
+            return None
         
         if self.cboxColormap.get():
             options.colormap = self.cboxColormap.get()
@@ -247,16 +263,14 @@ class App(ttk.Window):
                 try:
                     width, height = int(self.entries[0].get()), int(self.entries[1].get())
                 except ValueError:
-                    self.notice('🤦‍♀️', 'Something went wrong')
-                    return
+                    return None
                 
                 options.size = (width, height)
         else:
             if self.mask.get():
                 self.controller.setMask(options, self.mask.get())
             else:
-                self.notice('🤦‍♀️', 'Something went wrong')
-                return
+                return None
             if not self.rgba.get():
                 try:
                     width = float(self.cboxContourWidth.get())
@@ -264,15 +278,9 @@ class App(ttk.Window):
                         options.contour = (width, self.cboxContourColor.get())
                         print(options.contour)
                 except ValueError:
-                    self.notice('🤦‍♀️', 'Something went wrong')
-                    return
-        
-        self.notice('👌', 'Succeed')
-
-        self.controller.generateWC(options)
-        self.refreshDisplay(getPyinstallerFilePath('resource/img/display.png'))
-        # self.processBar.stop()
-        self.menuBar.entryconfigure(1, state=ttk.ACTIVE)
+                    return None
+                
+        return options
 
     def onExport(self):
         exportFilename = filedialog.asksaveasfilename(filetypes=(('PNG Image(*.png)', '*.png'),))
