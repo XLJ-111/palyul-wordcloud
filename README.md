@@ -2,15 +2,15 @@
 
 ## 介绍
 
-Palyul（白玉）是一个简单包装了Python wordcloud库的有GUI的词云生成器。
+Palyul（白玉）是一个简单包装了Python wordcloud库的，有图形化用户界面的的词云生成器。
 
 ![alt text](img/image.png)
 
 ## 安装教程
 
-### 方式一：执行Python代码
+### 方式一：执行源代码
 
-下载本项目仓库中源代码文件，使用Python解释器运行即可。
+下载本项目仓库中源代码文件，使用Python解释器运行即可：
 
 ```
 python3 main.py
@@ -23,7 +23,7 @@ python3 main.py
 - jieba
 
 
-### 方式二：使用打包好的可执行文件
+### 方式二：运行打包好的可执行文件
 
 本项目使用pyinstaller打包生成了Windows可执行文件，你可以在[这里](https://www.alipan.com/s/ViJug6CML5D)下载。
 

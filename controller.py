@@ -5,7 +5,6 @@ import jieba
 import sys
 import os
 
-
 class Controller():
 
     def __init__(self):
