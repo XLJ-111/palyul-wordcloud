@@ -22,12 +22,14 @@ python3 main.py
 - ttkbootstrap
 - jieba
 
+```
+pip install wordcloud ttkbootstrap jieba
+```
+
 
 ### 方式二：运行打包好的可执行文件
 
-本项目使用pyinstaller打包生成了Windows可执行文件，你可以在[这里](https://gitee.com/coinchiang/palyul/tree/master/release/palyul.exe)下载。
-
-打包的可执行文件无需安装，体积较大。你需要Windows 10及以上系统来运行它。
+本项目使用pyinstaller打包生成了Windows可执行文件，无需安装但体积较大，需要Windows 10及以上系统来运行它。你可以下载[palyul.exe(61.9MB)](https://gitee.com/coinchiang/palyul/tree/master/release/palyul.exe)。
 
 ## 使用说明
 
