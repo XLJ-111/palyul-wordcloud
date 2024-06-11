@@ -25,7 +25,7 @@ python3 main.py
 
 ### 方式二：运行打包好的可执行文件
 
-本项目使用pyinstaller打包生成了Windows可执行文件，你可以在[这里](https://www.alipan.com/s/ViJug6CML5D)下载。
+本项目使用pyinstaller打包生成了Windows可执行文件，你可以在[这里](https://gitee.com/coinchiang/palyul/tree/master/release/palyul.exe)下载。
 
 打包的可执行文件无需安装，体积较大。你需要Windows 10及以上系统来运行它。
 
@@ -75,8 +75,6 @@ python3 main.py
     - 蒙版模式
     ![alt text](img/image-5.png)
 
-    请耐心等待，切勿多次点击。
-
 5. 满意的话可以导出为图片（png格式）。
 
     ![alt text](img/image-6.png)
@@ -86,4 +84,3 @@ python3 main.py
 ## 注意
 
 - 本项目仅用于学习，软件图标未获得授权，不得商用。
-- 本项目没有使用多线程，生成词云时会比较卡，后续可能会改进。
