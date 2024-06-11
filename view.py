@@ -81,22 +81,53 @@ class App(ttk.Window):
         self.menuBar.add_command(label='Export', command=self.onExport)
         self.menuBar.entryconfigure(1, state=ttk.DISABLED)
 
-        self.menuBar.add_command(label='About', command=lambda: self.onShowAbout())
+        self.menuBar.add_command(label='About', command=self.onShowAbout)
 
     def buildOptionsZone(self):
 
         self.buildModeZone()
-        ttk.Separator(self.frameMain, orient='vertical').grid(row=0, rowspan=2, column=2, padx=5)
-        self.buildLangZone()
-        ttk.Separator(self.frameMain, orient='vertical').grid(row=0, rowspan=2, column=5, padx=5)
 
-        ttk.Label(self.frameMain, text='Text ', bootstyle='info', font=self.fontSmall).grid(row=0, column=6, sticky=ttk.W)
-        ttk.Label(self.frameMain, text='Mask ', bootstyle='info', font=self.fontSmall).grid(row=1, column=6, sticky=ttk.W)
-        ttk.Label(self.frameMain, textvariable=self.text, bootstyle='secondary', width=43).grid(row=0, column=7, sticky=ttk.W)
-        ttk.Label(self.frameMain, textvariable=self.mask, bootstyle='secondary').grid(row=1, column=7, sticky=ttk.W)
+        ttk.Separator(
+            self.frameMain, 
+            orient='vertical'
+        ).grid(row=0, rowspan=2, column=2, padx=5)
+
+        self.buildLangZone()
+
+        ttk.Separator(
+            self.frameMain,
+            orient='vertical'
+        ).grid(row=0, rowspan=2, column=5, padx=5)
+
+        ttk.Label(
+            self.frameMain, 
+            text='Text ', 
+            bootstyle='info', 
+            font=self.fontSmall
+        ).grid(row=0, column=6, sticky=ttk.W)
+        ttk.Label(
+            self.frameMain,
+            text='Mask ', 
+            bootstyle='info', 
+            font=self.fontSmall
+        ).grid(row=1, column=6, sticky=ttk.W)
+        ttk.Label(
+            self.frameMain, 
+            textvariable=self.text, 
+            bootstyle='secondary', 
+            width=43).grid(row=0, column=7, sticky=ttk.W)
+        ttk.Label(
+            self.frameMain, 
+            textvariable=self.mask, 
+            bootstyle='secondary'
+        ).grid(row=1, column=7, sticky=ttk.W)
         
     def buildModeZone(self):
-        ttk.Label(self.frameMain, text='Mode', font=self.font).grid(row=0, rowspan=2, column=0, padx=(0, 5))
+        ttk.Label(
+            self.frameMain, 
+            text='Mode', 
+            font=self.font
+        ).grid(row=0, rowspan=2, column=0, padx=(0, 5))
         self.mode.set('Basic')
         for i, text in enumerate(['Basic', 'Mask']):
             ttk.Radiobutton(
@@ -108,7 +139,11 @@ class App(ttk.Window):
             ).grid(row=i, column=1, sticky=ttk.W)
 
     def buildLangZone(self):
-        ttk.Label(self.frameMain, text='Language', font=self.font).grid(row=0, rowspan=2, column=3, padx=(0, 5))
+        ttk.Label(
+            self.frameMain,
+            text='Language', 
+            font=self.font
+        ).grid(row=0, rowspan=2, column=3, padx=(0, 5))
         self.language.set('English')
         for i, text in enumerate(['English', 'Chinese']):
             ttk.Radiobutton(
@@ -132,53 +167,117 @@ class App(ttk.Window):
         ]
 
         for i, text in enumerate(optionsText):
-            ttk.Label(self.frameMain, text=text, font=self.fontSmall).grid(row=3 + i, column=0, columnspan=2, pady=10)
+            ttk.Label(
+                self.frameMain, 
+                text=text, 
+                font=self.fontSmall
+            ).grid(row=3 + i, column=0, columnspan=2, pady=10)
         
         for i, text in enumerate(optionsText[:-3]):
             textVariable = ttk.StringVar(value='')
-            entry = ttk.Entry(self.frameMain, width=9, bootstyle='info', textvariable=textVariable)
-            entry.grid(row=3 + i, column=3, pady=10, sticky=ttk.W, padx=(2, 0))
+            entry = ttk.Entry(
+                self.frameMain, 
+                width=9, 
+                bootstyle='info', 
+                textvariable=textVariable
+            )
+            entry.grid(
+                row=3 + i, 
+                column=3, 
+                pady=10, 
+                sticky=ttk.W, 
+                padx=(2, 0)
+            )
             self.entries.append(entry)
             self.entryTextVariables.append(textVariable)
         
-        self.cboxContourWidth = ttk.Combobox(self.frameMain, width=7, bootstyle='info', state='readonly')
+        self.cboxContourWidth = ttk.Combobox(
+            self.frameMain, 
+            width=7, 
+            bootstyle='info', 
+            state='readonly'
+        )
         self.cboxContourWidth['value'] = [i for i in range(10)]
         self.cboxContourWidth.grid(row=9, column=3, pady=10, sticky=ttk.W, padx=(2, 0))
         
-        self.cboxContourColor = ttk.Combobox(self.frameMain, width=7, bootstyle='info', state='readonly')
-        self.cboxContourColor['value'] = [color for color in colors.CSS4_COLORS if len(color) <= 7]
+        self.cboxContourColor = ttk.Combobox(
+            self.frameMain, 
+            width=7, 
+            bootstyle='info', 
+            state='readonly'
+        )
+        self.cboxContourColor['value'] = [
+            color for color in colors.CSS4_COLORS if len(color) <= 7
+        ]
         self.cboxContourColor.grid(row=10, column=3, pady=10, sticky=ttk.W, padx=(2, 0))
 
         self.disableCboxContour()
 
-        self.cboxColormap = ttk.Combobox(self.frameMain, width=7, bootstyle='info', state='readonly')
-        self.cboxColormap['value'] = [color for color in list(colormaps) if len(color) <= 7]
+        self.cboxColormap = ttk.Combobox(
+            self.frameMain, 
+            width=7, 
+            bootstyle='info', 
+            state='readonly'
+        )
+        self.cboxColormap['value'] = [
+            color for color in list(colormaps) if len(color) <= 7
+        ]
         self.cboxColormap.grid(row=11, column=3, pady=10, sticky=ttk.W, padx=(2, 0))
 
-        self.checkRepeat = ttk.Checkbutton(self.frameMain, text='Repeat', bootstyle='secondary', onvalue=True, offvalue=False, variable=self.repeat)
+        self.checkRepeat = ttk.Checkbutton(
+            self.frameMain, 
+            text='Repeat', 
+            bootstyle='secondary', 
+            onvalue=True, 
+            offvalue=False, 
+            variable=self.repeat
+        )
         self.checkRepeat.grid(row=12, column=0, columnspan=3, pady=10)
 
-        self.checkRepeat = ttk.Checkbutton(self.frameMain, text='RGBA', bootstyle='secondary', onvalue=True, offvalue=False, variable=self.rgba, command=self.onCheckRGBA)
+        self.checkRepeat = ttk.Checkbutton(
+            self.frameMain, 
+            text='RGBA', 
+            bootstyle='secondary', 
+            onvalue=True, 
+            offvalue=False, 
+            variable=self.rgba, 
+            command=self.onCheckRGBA
+        )
         self.checkRepeat.grid(row=12, column=3, pady=10)
 
-        self.processBar = ttk.Progressbar(self.frameMain, mode='indeterminate', bootstyle='secondary-striped')
+        self.processBar = ttk.Progressbar(
+            self.frameMain, 
+            mode='indeterminate', 
+            bootstyle='secondary-striped'
+        )
         self.processBar.grid(row=13, column=0, columnspan=2, pady=10)
 
-        ttk.Button(self.frameMain, text='Generate', bootstyle='secondary', command=self.onGenerate).grid(row=13, column=2, columnspan=2, pady=(10, 15))
+        self.buttonGenerate = ttk.Button(self.frameMain, 
+            text='Generate', 
+            bootstyle='secondary', 
+            command=self.onGenerate
+        )
+        self.buttonGenerate.grid(row=13, column=2, columnspan=2, pady=(10, 15))
             
 
     def onShowAbout(self):
+        self.menuBar.entryconfigure(2, state=ttk.DISABLED)
         aboutPage = ttk.Toplevel(
             title='About',
             iconphoto=getPyinstallerFilePath('resource/img/icon.png'),
             resizable=(ttk.FALSE, ttk.FALSE)
         )
+        aboutPage.protocol('WM_DELETE_WINDOW', lambda: self.onClosingAbout(aboutPage))
 
         labelImg = ttk.Label(aboutPage)
-        self.addImgToLabel(labelImg, getPyinstallerFilePath('resource/img/about.png'), (778, 547))
+        self.addImgToLabel(labelImg, getPyinstallerFilePath('resource/img/about.png'), None)
         labelImg.grid(row=0, column=0, padx=10, pady=10)
 
         aboutPage.position_center()
+
+    def onClosingAbout(self, page):
+        self.menuBar.entryconfigure(2, state=ttk.ACTIVE)
+        page.destroy()
 
     def onSelectMode(self):
         if self.mode.get() == 'Basic':
@@ -213,6 +312,7 @@ class App(ttk.Window):
             self.notice('🤦‍♀️', 'Something went wrong')
             return
         self.processBar.start()
+        self.buttonGenerate['state'] = ttk.DISABLED
         generateThread = threading.Thread(target=self.controller.generateWC, args=(options, ))
         generateThread.start()
         self.monitor(generateThread)
@@ -224,6 +324,7 @@ class App(ttk.Window):
             self.refreshDisplay(getPyinstallerFilePath('resource/img/display.png'))
             self.menuBar.entryconfigure(1, state=ttk.ACTIVE)
             self.processBar.stop()
+            self.buttonGenerate['state'] = ttk.ACTIVE
 
     def getOptions(self):
         options = Options()
@@ -236,7 +337,10 @@ class App(ttk.Window):
             options.mode = 'RGB'
             options.backgroundColor = 'white'
 
-        self.controller.setStopwords(options, getPyinstallerFilePath('resource/stopwords/stopwords_hit.txt'))
+        self.controller.setStopwords(
+            options, 
+            getPyinstallerFilePath('resource/stopwords/stopwords_hit.txt')
+        )
         
         if self.text.get():
             self.controller.setText(options, self.text.get())
@@ -283,16 +387,26 @@ class App(ttk.Window):
         return options
 
     def onExport(self):
-        exportFilename = filedialog.asksaveasfilename(filetypes=(('PNG Image(*.png)', '*.png'),))
+        exportFilename = filedialog.asksaveasfilename(
+            filetypes=(('PNG Image(*.png)', '*.png'), )
+        )
         if exportFilename:
-            status = os.system('copy {} {}'.format(getPyinstallerFilePath('resource/img/display.png'), exportFilename.replace('/', '\\')))
+            status = os.system(
+                'copy {} {}'.format(
+                    getPyinstallerFilePath('resource/img/display.png'), 
+                    exportFilename.replace('/', '\\')
+                )
+            )
             if not status:
                 self.notice('✔', 'Successfully exported')
 
     def addImgToLabel(self, label, imgPath, size):
-        img = ImageTk.PhotoImage(Image.open(imgPath).resize(size))
-        label['image'] = img
-        label.image = img
+        img = Image.open(imgPath)
+        if size:
+            img.resize(size)
+        imgTk = ImageTk.PhotoImage(img)
+        label['image'] = imgTk
+        label.image = imgTk
 
     def refreshDisplay(self, imgPath):
             displayWidth = 650
