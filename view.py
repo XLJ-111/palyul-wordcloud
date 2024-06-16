@@ -315,11 +315,11 @@ class App(ttk.Window):
         self.buttonGenerate['state'] = ttk.DISABLED
         generateThread = threading.Thread(target=self.controller.generateWC, args=(options, ))
         generateThread.start()
-        self.monitor(generateThread)
+        self.monitorGenerateThread(generateThread)
 
-    def monitor(self, thread : threading.Thread):
+    def monitorGenerateThread(self, thread : threading.Thread):
         if thread.is_alive():
-            self.after(100, lambda: self.monitor(thread))
+            self.after(100, lambda: self.monitorGenerateThread(thread))
         else:
             self.refreshDisplay(getPyinstallerFilePath('resource/img/display.png'))
             self.menuBar.entryconfigure(1, state=ttk.ACTIVE)
