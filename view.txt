@@ -7,7 +7,7 @@ from ttkbootstrap.toast import ToastNotification
 from PIL import ImageTk, Image
 from matplotlib import colors, colormaps
 from model import Options
-from controller import Controller, getPyinstallerFilePath
+from controller import Controller
 
 class App(ttk.Window):
     
@@ -15,7 +15,7 @@ class App(ttk.Window):
         super().__init__(
             title='Palyul',
             themename='flatly',
-            iconphoto=getPyinstallerFilePath('resource/img/icon.png'),
+            iconphoto='../resource/img/icon.png',
             resizable=(ttk.FALSE, ttk.FALSE)
         )
 
@@ -63,7 +63,7 @@ class App(ttk.Window):
         self.buildSecondaryOptionsZone()
         self.labelDisplay = ttk.Label(self.frameMain)
         self.labelDisplay.grid(row=3, rowspan=11, column=4, columnspan=4)
-        self.refreshDisplay(getPyinstallerFilePath('resource/img/index.png'))
+        self.refreshDisplay('../resource/img/index.png')
 
     def buildMenuZone(self):
         self.option_add('*tearOff', ttk.FALSE)
@@ -264,13 +264,13 @@ class App(ttk.Window):
         self.menuBar.entryconfigure(2, state=ttk.DISABLED)
         aboutPage = ttk.Toplevel(
             title='About',
-            iconphoto=getPyinstallerFilePath('resource/img/icon.png'),
+            iconphoto='../resource/img/icon.png',
             resizable=(ttk.FALSE, ttk.FALSE)
         )
         aboutPage.protocol('WM_DELETE_WINDOW', lambda: self.onClosingAbout(aboutPage))
 
         labelImg = ttk.Label(aboutPage)
-        self.addImgToLabel(labelImg, getPyinstallerFilePath('resource/img/about.png'), None)
+        self.addImgToLabel(labelImg, '../resource/img/about.png', None)
         labelImg.grid(row=0, column=0, padx=10, pady=10)
 
         aboutPage.position_center()
@@ -307,13 +307,13 @@ class App(ttk.Window):
             self.mask.set(filename)
 
     def onGenerate(self):
-        options = self.getOptions()
-        if options == None:
+        validOptions = self.getOptions()
+        if not validOptions:
             self.notice('🤦‍♀️', 'Something went wrong')
             return
         self.processBar.start()
         self.buttonGenerate['state'] = ttk.DISABLED
-        generateThread = threading.Thread(target=self.controller.generateWC, args=(options, ))
+        generateThread = threading.Thread(target=self.controller.generateWC)
         generateThread.start()
         self.monitorGenerateThread(generateThread)
 
@@ -321,71 +321,69 @@ class App(ttk.Window):
         if thread.is_alive():
             self.after(100, lambda: self.monitorGenerateThread(thread))
         else:
-            self.refreshDisplay(getPyinstallerFilePath('resource/img/display.png'))
+            self.refreshDisplay('../resource/img/display.png')
             self.menuBar.entryconfigure(1, state=ttk.ACTIVE)
             self.processBar.stop()
             self.buttonGenerate['state'] = ttk.ACTIVE
 
     def getOptions(self):
-        options = Options()
-        options.Chinese = True if self.language.get() == 'Chinese' else False
-        options.repeat = self.repeat.get()
+        self.controller.resetOptions()
+        self.controller.options.Chinese = True if self.language.get() == 'Chinese' else False
+        self.controller.options.repeat = self.repeat.get()
         if self.rgba.get():
-            options.mode = 'RGBA'
-            options.backgroundColor = None
+            self.controller.options.mode = 'RGBA'
+            self.controller.options.backgroundColor = None
         else:
-            options.mode = 'RGB'
-            options.backgroundColor = 'white'
+            self.controller.options.mode = 'RGB'
+            self.controller.options.backgroundColor = 'white'
 
         self.controller.setStopwords(
-            options, 
-            getPyinstallerFilePath('resource/stopwords/stopwords_hit.txt')
+            '../resource/stopwords/stopwords_hit.txt'
         )
         
         if self.text.get():
-            self.controller.setText(options, self.text.get())
+            self.controller.setText(self.text.get())
         else:
-            return None
+            return False
 
         try:
             if self.entries[2].get():
-                options.scale = float(self.entries[2].get())
+                self.controller.options.scale = float(self.entries[2].get())
             if self.entries[3].get():
-                options.minFontSize = int(self.entries[3].get())
+                self.controller.options.minFontSize = int(self.entries[3].get())
             if self.entries[4].get():
-                options.maxFontSize = int(self.entries[4].get())
+                self.controller.options.maxFontSize = int(self.entries[4].get())
             if self.entries[5].get():
-                options.maxWords = int(self.entries[5].get())
+                self.controller.options.maxWords = int(self.entries[5].get())
         except ValueError:
-            return None
+            return False
         
         if self.cboxColormap.get():
-            options.colormap = self.cboxColormap.get()
+           self.controller.options.colormap = self.cboxColormap.get()
         
         if self.mode.get() == 'Basic':
             if self.entries[0].get() or self.entries[1].get():
                 try:
                     width, height = int(self.entries[0].get()), int(self.entries[1].get())
                 except ValueError:
-                    return None
+                    return False
                 
-                options.size = (width, height)
+                self.controller.options.size = (width, height)
         else:
             if self.mask.get():
-                self.controller.setMask(options, self.mask.get())
+                self.controller.setMask(self.mask.get())
             else:
-                return None
+                return False
             if not self.rgba.get():
                 try:
                     width = float(self.cboxContourWidth.get())
                     if self.cboxContourWidth.get() and (float(self.cboxContourWidth.get()) > 0):
-                        options.contour = (width, self.cboxContourColor.get())
-                        print(options.contour)
+                        self.controller.options.contour = (width, self.cboxContourColor.get())
+                        print(self.controller.options.contour)
                 except ValueError:
-                    return None
+                    return False
+        return True
                 
-        return options
-
     def onExport(self):
         exportFilename = filedialog.asksaveasfilename(
             filetypes=(('PNG Image(*.png)', '*.png'), )
@@ -393,7 +391,7 @@ class App(ttk.Window):
         if exportFilename:
             status = os.system(
                 'copy {} {}'.format(
-                    getPyinstallerFilePath('resource/img/display.png'), 
+                    '../resource/img/display.png', 
                     exportFilename.replace('/', '\\')
                 )
             )

@@ -2,24 +2,25 @@ from PIL import Image
 from wordcloud import WordCloud, STOPWORDS
 import numpy as np
 import jieba
-import sys
-import os
+import shutil
+from model import Options
 
 class Controller():
 
     def __init__(self):
         self.view = None
+        self.options = None
 
-    def setMask(self, options, maskPath):
-        options.mask = np.array(Image.open(maskPath))
+    def setMask(self, maskPath):
+        self.options.mask = np.array(Image.open(maskPath))
 
-    def setStopwords(self, options, stopwordsPath):
-        options.stopwords = set(STOPWORDS)
-        if not options.Chinese:
+    def setStopwords(self, stopwordsPath):
+        self.options.stopwords = set(STOPWORDS)
+        if not self.options.Chinese:
             return
         words = open(stopwordsPath, encoding='utf-8').read().split('\n')
         for word in words:
-            options.stopwords.add(word)
+            self.options.stopwords.add(word)
 
     def processChineseText(text, stopwords):
         words = jieba.lcut(text)
@@ -30,12 +31,15 @@ class Controller():
 
         return ' '.join(validWords)
 
-    def setText(self, options, textPath):
+    def setText(self, textPath):
         text = open(textPath, encoding='utf-8').read()
-        if options.Chinese:
-            options.text = Controller.processChineseText(text, options.stopwords)
+        if self.options.Chinese:
+            self.options.text = Controller.processChineseText(text, self.options.stopwords)
         else:
-            options.text = text
+            self.options.text = text
+
+    def resetOptions(self):
+        self.options = Options()
 
     def initWC(self, options):
         return WordCloud(
@@ -56,16 +60,10 @@ class Controller():
             contour_color=options.contour[1],
         )
 
-    def generateWC(self, options):
-        wc = self.initWC(options)
-        wc.generate(options.text)
-        wc.to_file(getPyinstallerFilePath('resource/img/display.png'))
-
-def getPyinstallerFilePath(relativePath):
-        try:
-            # PyInstaller creates a temp folder and stores path in _MEIPASS
-            base_path = sys._MEIPASS
-        except Exception:
-            base_path = os.path.abspath(".")
- 
-        return os.path.join(base_path, relativePath.replace('/', '\\'))
+    def generateWC(self):
+        wc = self.initWC(self.options)
+        wc.generate(self.options.text)
+        wc.to_file('../resource/img/display.png')
+    
+    def saveAs(self, filename):
+        shutil.copy('../resource/img/display.png', filename)
