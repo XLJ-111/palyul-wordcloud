@@ -278,7 +278,7 @@ class App(ttk.Window):
 
         aboutPage.position_center()
 
-    def onClosingAbout(self, page):
+    def onCloseAbout(self, page):
         self.menuBar.entryconfigure(2, state=ttk.ACTIVE)
         page.destroy()
 
