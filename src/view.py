@@ -8,6 +8,7 @@ from PIL import ImageTk, Image
 from matplotlib import colors, colormaps
 from model import Options
 from controller import Controller
+from util import getPath, saveAs
 
 class App(ttk.Window):
     
@@ -15,7 +16,7 @@ class App(ttk.Window):
         super().__init__(
             title='Palyul',
             themename='flatly',
-            iconphoto='../resource/img/icon.png',
+            iconphoto=getPath('../resource/img/icon.png'),
             resizable=(ttk.FALSE, ttk.FALSE)
         )
 
@@ -63,7 +64,7 @@ class App(ttk.Window):
         self.buildSecondaryOptionsZone()
         self.labelDisplay = ttk.Label(self.frameMain)
         self.labelDisplay.grid(row=3, rowspan=11, column=4, columnspan=4)
-        self.refreshDisplay('../resource/img/index.png')
+        self.refreshDisplay(getPath('../resource/img/index.png'))
 
     def buildMenuZone(self):
         self.option_add('*tearOff', ttk.FALSE)
@@ -264,13 +265,13 @@ class App(ttk.Window):
         self.menuBar.entryconfigure(2, state=ttk.DISABLED)
         aboutPage = ttk.Toplevel(
             title='About',
-            iconphoto='../resource/img/icon.png',
+            iconphoto=getPath('../resource/img/icon.png'),
             resizable=(ttk.FALSE, ttk.FALSE)
         )
         aboutPage.protocol('WM_DELETE_WINDOW', lambda: self.onClosingAbout(aboutPage))
 
         labelImg = ttk.Label(aboutPage)
-        self.addImgToLabel(labelImg, '../resource/img/about.png', None)
+        self.addImgToLabel(labelImg, getPath('../resource/img/about.png'), None)
         labelImg.grid(row=0, column=0, padx=10, pady=10)
 
         aboutPage.position_center()
@@ -321,7 +322,7 @@ class App(ttk.Window):
         if thread.is_alive():
             self.after(100, lambda: self.monitorGenerateThread(thread))
         else:
-            self.refreshDisplay('../resource/img/display.png')
+            self.refreshDisplay(getPath('../resource/img/display.png'))
             self.menuBar.entryconfigure(1, state=ttk.ACTIVE)
             self.processBar.stop()
             self.buttonGenerate['state'] = ttk.ACTIVE
@@ -338,7 +339,7 @@ class App(ttk.Window):
             self.controller.options.backgroundColor = 'white'
 
         self.controller.setStopwords(
-            '../resource/stopwords/stopwords_hit.txt'
+            getPath('../resource/stopwords/stopwords_hit.txt')
         )
         
         if self.text.get():
@@ -389,7 +390,7 @@ class App(ttk.Window):
             filetypes=(('PNG Image(*.png)', '*.png'), )
         )
         if exportFilename:
-            self.controller.saveAs(exportFilename)
+            saveAs('../resource/img/display.png', exportFilename)
             self.notice('✔', 'Successfully exported')
 
     def addImgToLabel(self, label, imgPath, size):

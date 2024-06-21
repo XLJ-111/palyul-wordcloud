@@ -2,8 +2,8 @@ from PIL import Image
 from wordcloud import WordCloud, STOPWORDS
 import numpy as np
 import jieba
-import shutil
 from model import Options
+from util import getPath
 
 class Controller():
 
@@ -63,7 +63,6 @@ class Controller():
     def generateWC(self):
         wc = self.initWC(self.options)
         wc.generate(self.options.text)
-        wc.to_file('../resource/img/display.png')
+        wc.to_file(getPath('../resource/img/display.png'))
     
-    def saveAs(self, filename):
-        shutil.copy('../resource/img/display.png', filename)
+    

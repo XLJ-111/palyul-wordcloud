@@ -1,7 +1,9 @@
+from util import getPath
+
 class Options():
 
     def __init__(self):
-        self.fontPath = '../resource/font/LXGWWenKaiLite-Regular.ttf'
+        self.fontPath = getPath('../resource/font/LXGWWenKaiLite-Regular.ttf')
         self.size = (400, 200)
         self.mask = None
         self.contour = (0, 'black')
