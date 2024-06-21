@@ -1,14 +1,16 @@
 import ttkbootstrap as ttk
-import os
-import threading
-from tkinter import filedialog
 from ttkbootstrap import font
 from ttkbootstrap.toast import ToastNotification
+from tkinter import filedialog
 from PIL import ImageTk, Image
 from matplotlib import colors, colormaps
+
+import threading
+
 from model import Options
 from controller import Controller
 from util import getPath, saveAs
+
 
 class App(ttk.Window):
     

@@ -1,7 +1,9 @@
-from PIL import Image
 from wordcloud import WordCloud, STOPWORDS
+from PIL import Image
 import numpy as np
+
 import jieba
+
 from model import Options
 from util import getPath
 

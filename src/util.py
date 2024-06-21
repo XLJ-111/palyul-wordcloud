@@ -1,8 +1,8 @@
-import os.path as path
+import os
 import shutil
 
 def getPath(filename) -> str:
-    return path.join(path.dirname(__file__), filename)
+    return os.path.join(os.path.dirname(__file__), filename)
 
 def saveAs(src, dst):
         shutil.copy(src, dst)
