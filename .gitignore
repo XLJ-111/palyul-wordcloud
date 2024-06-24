@@ -139,3 +139,5 @@ cython_debug/
 
 # Pyinstaller
 pyinstaller/
+
+resource/img/display.png

@@ -7,7 +7,6 @@ from matplotlib import colors, colormaps
 
 import threading
 
-from model import Options
 from controller import Controller
 from util import getPath, saveAs
 
@@ -44,7 +43,6 @@ class App(ttk.Window):
         self.processBar = None
 
         self.buildUI()
-        self.position_center()
 
     def buildUI(self):
         self.rowconfigure(0, weight=1)
@@ -67,6 +65,9 @@ class App(ttk.Window):
         self.labelDisplay = ttk.Label(self.frameMain)
         self.labelDisplay.grid(row=3, rowspan=11, column=4, columnspan=4)
         self.refreshDisplay(getPath('../resource/img/index.png'))
+        self.focus()
+        self.position_center()
+
 
     def buildMenuZone(self):
         self.option_add('*tearOff', ttk.FALSE)
@@ -270,12 +271,13 @@ class App(ttk.Window):
             iconphoto=getPath('../resource/img/icon.png'),
             resizable=(ttk.FALSE, ttk.FALSE)
         )
-        aboutPage.protocol('WM_DELETE_WINDOW', lambda: self.onClosingAbout(aboutPage))
+        aboutPage.protocol('WM_DELETE_WINDOW', lambda: self.onCloseAbout(aboutPage))
 
         labelImg = ttk.Label(aboutPage)
         self.addImgToLabel(labelImg, getPath('../resource/img/about.png'), None)
         labelImg.grid(row=0, column=0, padx=10, pady=10)
 
+        aboutPage.focus()
         aboutPage.position_center()
 
     def onCloseAbout(self, page):
@@ -392,7 +394,9 @@ class App(ttk.Window):
             filetypes=(('PNG Image(*.png)', '*.png'), )
         )
         if exportFilename:
-            saveAs('../resource/img/display.png', exportFilename)
+            if exportFilename.split('.')[-1] != 'png':
+                exportFilename += '.png'
+            saveAs(getPath('../resource/img/display.png'), exportFilename)
             self.notice('✔', 'Successfully exported')
 
     def addImgToLabel(self, label, imgPath, size):
