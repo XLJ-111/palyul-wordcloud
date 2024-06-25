@@ -419,9 +419,9 @@ class App(ttk.Window):
             self.labelDisplay.image = imgTk
 
     def disableCboxContour(self):
-        self.cboxContourWidth.set('0')
+        self.cboxContourWidth.set('')
         self.cboxContourWidth.configure(state='disabled')
-        self.cboxContourColor.set('black')
+        self.cboxContourColor.set('')
         self.cboxContourColor.configure(state='disabled')
 
     def activeCboxContour(self):
