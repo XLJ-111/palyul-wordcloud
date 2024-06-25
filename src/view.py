@@ -314,7 +314,7 @@ class App(ttk.Window):
     def onGenerate(self):
         validOptions = self.getOptions()
         if not validOptions:
-            self.notice('🤦‍♀️', 'Something went wrong')
+            self.notice('❌', 'Something went wrong')
             return
         self.processBar.start()
         self.buttonGenerate['state'] = ttk.DISABLED
@@ -381,10 +381,8 @@ class App(ttk.Window):
                 return False
             if not self.rgba.get():
                 try:
-                    width = float(self.cboxContourWidth.get())
-                    if self.cboxContourWidth.get() and (float(self.cboxContourWidth.get()) > 0):
-                        self.controller.options.contour = (width, self.cboxContourColor.get())
-                        print(self.controller.options.contour)
+                    width, color = float(self.cboxContourWidth.get()), self.cboxContourColor.get()
+                    self.controller.options.contour = (width, color)
                 except ValueError:
                     return False
         return True
