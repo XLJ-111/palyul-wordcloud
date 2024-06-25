@@ -1,88 +1,67 @@
 # Palyul
 
-## 介绍
+## 概览
 
-Palyul（白玉）是一个简单包装了Python wordcloud库的，有图形化用户界面的的词云生成器。
+Palyul是一个有图形化用户界面的词云生成器。
 
-![alt text](img/image.png)
 
-## 安装教程
 
-### 方式一：执行源代码
+- 易用用户界面
+- 支持中文分词
+- 中文去停用词
 
-下载本项目仓库中源代码文件，使用Python解释器运行即可：
+词云生成调用[wordcloud](https://pypi.org/project/wordcloud/)包实现。中文分词调用[jieba](https://pypi.org/project/jieba/)包实现。
 
-```
-python3 main.py
-```
+![index](img/index.png)
 
-你可能需要手动安装以下第三方库：
+## 依赖
 
-- wordcloud
-- ttkbootstrap
-- jieba
+依赖包如下，其中有关pyinstaller的包非必须。
 
 ```
-pip install wordcloud ttkbootstrap jieba
+altgraph==0.17.4
+contourpy==1.2.1
+cycler==0.12.1
+fonttools==4.53.0
+jieba==0.42.1
+kiwisolver==1.4.5
+matplotlib==3.9.0
+numpy==2.0.0
+packaging==24.1
+pefile==2023.2.7
+pillow==10.3.0
+pyinstaller==6.8.0
+pyinstaller-hooks-contrib==2024.7
+pyparsing==3.1.2
+python-dateutil==2.9.0.post0
+pywin32-ctypes==0.2.2
+setuptools==70.1.0
+six==1.16.0
+ttkbootstrap==1.10.1
+wordcloud==1.9.3
 ```
 
+自动安装：
 
-### 方式二：运行打包好的可执行文件
+```shell
+pip install -r requirements.txt
+```
 
-本项目使用pyinstaller打包生成了Windows可执行文件，无需安装但体积较大，需要Windows 10及以上系统来运行它。你可以下载[palyul.exe(61.9MB)](https://gitee.com/coinchiang/palyul/tree/master/release/palyul.exe)。
+## 使用
 
-## 使用说明
+### 方式一：运行代码
 
-1. 点击“菜单 > 文件 > 加载文本”，在弹出的对话框中选择加载文本文件（txt格式）。
+```shell
+python3 src/main.py
+```
 
-    ![alt text](img/image-1.png)
+### 方式二：可执行文件
 
-2. 切换“模式”和“语言”。
+pyinstaller打包，需要Win 10及以上：[palyul.zip (62.9MB)]()
 
-    ![alt text](img/image-2.png)
+## 用法
 
-    若选择“蒙版”模式，必须要通过“菜单 > 文件 > 加载蒙版”来设定蒙版图片（png格式）
+- `Basic`模式生成矩形词云，`Mask`模式基于蒙版图片生成词云
+- 文本文件应为`txt`格式，蒙版图片应为`png`格式，导出图片为`png`格式
 
-3. 调整词云参数。
-
-    - 基础模式可用选项：
-        
-        - 宽度
-        - 高度
-        - 缩放
-        - 字体最小尺寸
-        - 字体最大尺寸
-        - 颜色组合
-        - 词重复
-        - RGBA模式
-    
-    - 蒙版模式可用选项：
-
-        - 缩放
-        - 字体最小尺寸
-        - 字体最大尺寸
-        - 颜色组合
-        - 词重复
-        - RGBA模式
-        - 描边宽度（仅当非RGBA模式有效）
-        - 描边颜色（仅当非RGBA模式有效）
-
-    说明：蒙版模式必须加载蒙版。除长度和宽度必须同时给出（如果设定的话）以外，所有选项都可以留空以保持默认。
-
-4. 点击“生成”按钮，稍等片刻可在右下侧看到预览。
-
-    - 基础模式
-    ![alt text](img/image-3.png)
-
-    - 蒙版模式
-    ![alt text](img/image-5.png)
-
-5. 满意的话可以导出为图片（png格式）。
-
-    ![alt text](img/image-6.png)
-    RGBA的好处是可以做没有背景的图片：
-    ![alt text](img/image-8.png)
-
-## 注意
-
-- 本项目仅用于学习，软件图标未获得授权，不得商用。
+用户界面操作逻辑简单，选项具有自解释性，不再赘述。
