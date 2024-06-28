@@ -59,7 +59,7 @@ python3 src/main.py
 
 ### 方式二：可执行文件
 
-Pyinstaller打包而成，需要Windows 10及以上：[palyul.zip (62.9MB)](https://caiyun.139.com/m/i?165CdDJsyWtwz)，提取码：`KN5e`。
+使用Pyinstaller打包了Windows可执行文件，可在Windows 10及更新系统使用。请参看本项目“发行版”页面。
 
 ## 用法
 
