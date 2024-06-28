@@ -49,7 +49,9 @@ pip install -r requirements.txt
 
 ## 使用
 
-### 方式一：运行代码
+### 方式一：运行源代码
+
+下载源码并安装依赖包后：
 
 ```shell
 python3 src/main.py
@@ -57,11 +59,16 @@ python3 src/main.py
 
 ### 方式二：可执行文件
 
-pyinstaller打包，需要Win 10及以上：[palyul.zip (62.9MB)]()
+Pyinstaller打包而成，需要Windows 10及以上：[palyul.zip (62.9MB)](https://caiyun.139.com/m/i?165CdDJsyWtwz)，提取码：`KN5e`。
 
 ## 用法
 
+- 加载文本->调整参数->[加载蒙版]->生成预览->导出词云
 - `Basic`模式生成矩形词云，`Mask`模式基于蒙版图片生成词云
 - 文本文件应为`txt`格式，蒙版图片应为`png`格式，导出图片为`png`格式
 
 用户界面操作逻辑简单，选项具有自解释性，不再赘述。
+
+## 致谢
+
+![about](img/about.png)
