@@ -16,7 +16,7 @@ class App(ttk.Window):
     def __init__(self, controller : Controller):
         super().__init__(
             title='Palyul',
-            themename='flatly',
+            themename='lumen',
             iconphoto=getPath('../resource/img/icon.png'),
             resizable=(ttk.FALSE, ttk.FALSE)
         )
@@ -63,7 +63,7 @@ class App(ttk.Window):
         )
         self.buildSecondaryOptionsZone()
         self.labelDisplay = ttk.Label(self.frameMain)
-        self.labelDisplay.grid(row=3, rowspan=11, column=4, columnspan=4)
+        self.labelDisplay.grid(row=3, rowspan=11, column=4, columnspan=4, pady=(0, 5))
         self.refreshDisplay(getPath('../resource/img/index.png'))
         self.focus()
         self.position_center()
@@ -106,24 +106,20 @@ class App(ttk.Window):
         ttk.Label(
             self.frameMain, 
             text='Text ', 
-            bootstyle='info', 
             font=self.fontSmall
         ).grid(row=0, column=6, sticky=ttk.W)
         ttk.Label(
             self.frameMain,
             text='Mask ', 
-            bootstyle='info', 
             font=self.fontSmall
         ).grid(row=1, column=6, sticky=ttk.W)
         ttk.Label(
             self.frameMain, 
             textvariable=self.text, 
-            bootstyle='secondary', 
             width=43).grid(row=0, column=7, sticky=ttk.W)
         ttk.Label(
             self.frameMain, 
             textvariable=self.mask, 
-            bootstyle='secondary'
         ).grid(row=1, column=7, sticky=ttk.W)
         
     def buildModeZone(self):
@@ -182,7 +178,6 @@ class App(ttk.Window):
             entry = ttk.Entry(
                 self.frameMain, 
                 width=9, 
-                bootstyle='info', 
                 textvariable=textVariable
             )
             entry.grid(
@@ -198,7 +193,6 @@ class App(ttk.Window):
         self.cboxContourWidth = ttk.Combobox(
             self.frameMain, 
             width=7, 
-            bootstyle='info', 
             state='readonly'
         )
         self.cboxContourWidth['value'] = [i for i in range(10)]
@@ -207,7 +201,6 @@ class App(ttk.Window):
         self.cboxContourColor = ttk.Combobox(
             self.frameMain, 
             width=7, 
-            bootstyle='info', 
             state='readonly'
         )
         self.cboxContourColor['value'] = [
@@ -220,7 +213,6 @@ class App(ttk.Window):
         self.cboxColormap = ttk.Combobox(
             self.frameMain, 
             width=7, 
-            bootstyle='info', 
             state='readonly'
         )
         self.cboxColormap['value'] = [
@@ -231,7 +223,6 @@ class App(ttk.Window):
         self.checkRepeat = ttk.Checkbutton(
             self.frameMain, 
             text='Repeat', 
-            bootstyle='secondary', 
             onvalue=True, 
             offvalue=False, 
             variable=self.repeat
@@ -241,7 +232,6 @@ class App(ttk.Window):
         self.checkRepeat = ttk.Checkbutton(
             self.frameMain, 
             text='RGBA', 
-            bootstyle='secondary', 
             onvalue=True, 
             offvalue=False, 
             variable=self.rgba, 
@@ -252,37 +242,38 @@ class App(ttk.Window):
         self.processBar = ttk.Progressbar(
             self.frameMain, 
             mode='indeterminate', 
-            bootstyle='secondary-striped'
         )
         self.processBar.grid(row=13, column=0, columnspan=2, pady=10)
 
         self.buttonGenerate = ttk.Button(self.frameMain, 
             text='Generate', 
-            bootstyle='secondary', 
             command=self.onGenerate
         )
         self.buttonGenerate.grid(row=13, column=2, columnspan=2, pady=(10, 15))
-            
-
+    
     def onShowAbout(self):
-        self.menuBar.entryconfigure(2, state=ttk.DISABLED)
-        aboutPage = ttk.Toplevel(
-            title='About',
-            iconphoto=getPath('../resource/img/icon.png'),
-            resizable=(ttk.FALSE, ttk.FALSE)
-        )
-        aboutPage.protocol('WM_DELETE_WINDOW', lambda: self.onCloseAbout(aboutPage))
+        self.refreshDisplay(getPath('../resource/img/index.png'))
+        self.menuBar.entryconfigure(1, state=ttk.DISABLED)
 
-        labelImg = ttk.Label(aboutPage)
-        self.addImgToLabel(labelImg, getPath('../resource/img/about.png'), None)
-        labelImg.grid(row=0, column=0, padx=10, pady=10)
+    # def onShowAbout(self):
+    #     self.menuBar.entryconfigure(2, state=ttk.DISABLED)
+    #     aboutPage = ttk.Toplevel(
+    #         title='About',
+    #         iconphoto=getPath('../resource/img/icon.png'),
+    #         resizable=(ttk.FALSE, ttk.FALSE)
+    #     )
+    #     aboutPage.protocol('WM_DELETE_WINDOW', lambda: self.onCloseAbout(aboutPage))
 
-        aboutPage.focus()
-        aboutPage.position_center()
+    #     labelImg = ttk.Label(aboutPage)
+    #     self.addImgToLabel(labelImg, getPath('../resource/img/about.png'), None)
+    #     labelImg.grid(row=0, column=0, padx=10, pady=10)
 
-    def onCloseAbout(self, page):
-        self.menuBar.entryconfigure(2, state=ttk.ACTIVE)
-        page.destroy()
+    #     aboutPage.focus()
+    #     aboutPage.position_center()
+
+    # def onCloseAbout(self, page):
+    #     self.menuBar.entryconfigure(2, state=ttk.ACTIVE)
+    #     page.destroy()
 
     def onSelectMode(self):
         if self.mode.get() == 'Basic':
@@ -406,7 +397,7 @@ class App(ttk.Window):
         label.image = imgTk
 
     def refreshDisplay(self, imgPath):
-            displayWidth = 650
+            displayWidth = 800
             img = Image.open(imgPath)
             if img.width >= img.height:
                 size = (displayWidth, img.height * displayWidth // img.width)

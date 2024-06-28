@@ -68,7 +68,3 @@ Pyinstaller打包而成，需要Windows 10及以上：[palyul.zip (62.9MB)](http
 - 文本文件应为`txt`格式，蒙版图片应为`png`格式，导出图片为`png`格式
 
 用户界面操作逻辑简单，选项具有自解释性，不再赘述。
-
-## 致谢
-
-![about](img/about.png)
