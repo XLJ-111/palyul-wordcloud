@@ -59,7 +59,7 @@ python3 src/main.py
 
 ### 方式二：可执行文件
 
-使用Pyinstaller打包了Windows可执行文件，可在Windows 10及更新系统使用。请参看本项目“发行版”页面。
+使用Pyinstaller打包了Windows可执行文件，可在Windows 10及更新系统使用。请参看本项目[发行版](https://gitee.com/coinchiang/palyul/releases)。
 
 ## 用法
 
