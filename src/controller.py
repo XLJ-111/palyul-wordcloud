@@ -1,5 +1,5 @@
 from wordcloud import WordCloud, STOPWORDS
-from PIL import Image
+from PIL import Image, ImageDraw
 import numpy as np
 
 import jieba
@@ -43,12 +43,30 @@ class Controller():
     def resetOptions(self):
         self.options = Options()
 
+    def resolveMask(self, options):
+        # 用户自己加载的蒙版优先级最高
+        if options.mask is not None:
+            return options.mask
+
+        if options.shape == 'Ellipse':
+            return Controller.makeEllipseMask(options.size)
+
+        return None
+
+    @staticmethod
+    def makeEllipseMask(size):
+        # wordcloud 的约定：255（白）表示不可画字，0（黑）表示可以画字
+        width, height = size
+        mask = Image.new('L', (width, height), 255)
+        ImageDraw.Draw(mask).ellipse((0, 0, width - 1, height - 1), fill=0)
+        return np.array(mask)
+
     def initWC(self, options):
         return WordCloud(
             font_path=options.fontPath,
             width=options.size[0],
             height=options.size[1],
-            mask=options.mask,
+            mask=self.resolveMask(options),
             scale=options.scale,
             min_font_size=options.minFontSize,
             max_font_size=options.maxFontSize,

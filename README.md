@@ -1,4 +1,4 @@
-# Palyul
+﻿# Palyul
 
 ## 概览
 
@@ -13,6 +13,22 @@ Palyul是一个有图形化用户界面的词云生成器。
 词云生成调用[wordcloud](https://pypi.org/project/wordcloud/)包实现。中文分词调用[jieba](https://pypi.org/project/jieba/)包实现。
 
 ![index](img/index.png)
+
+## 来源与授权
+
+本项目基于 Gitee 上的开源项目 **Palyul** 修改而来，不是原创项目：
+
+- 原项目地址：https://gitee.com/coinchiang/palyul
+- 原作者：Coin Chiang
+- 原项目许可证：[木兰宽松许可证，第 2 版](LICENSE)
+
+依照该许可证第 4 条（分发限制），本目录完整保留原许可证全文与原有版权声明，原项目著作权归原作者所有。
+
+### 本目录的改动
+
+- 新增**输出形状**选项：界面左下 `Shape` 一行可在 `Rectangle`（矩形，原行为）与 `Ellipse`（椭圆）之间切换
+- `Width` / `Height` 在两个形状下都表示外接框尺寸；选择椭圆时四个角不参与排字，图形轮廓为椭圆
+- `Mask` 模式下形状由所加载的蒙版图决定，`Shape` 选项会自动变灰
 
 ## 依赖
 
@@ -65,6 +81,7 @@ python3 src/main.py
 
 - 加载文本->调整参数->[加载蒙版]->生成预览->导出词云
 - `Basic`模式生成矩形词云，`Mask`模式基于蒙版图片生成词云
+- `Shape`可选`Rectangle`（矩形）或`Ellipse`（椭圆）
 - 文本文件应为`txt`格式，蒙版图片应为`png`格式，导出图片为`png`格式
 
 用户界面操作逻辑简单，选项具有自解释性，不再赘述。

@@ -40,6 +40,8 @@ class App(ttk.Window):
         self.cboxColormap = None
         self.repeat = ttk.BooleanVar(value=False)
         self.rgba = ttk.BooleanVar(value=True)
+        self.shape = ttk.StringVar(value='Rectangle')
+        self.radioShape = []
         self.processBar = None
 
         self.buildUI()
@@ -63,7 +65,7 @@ class App(ttk.Window):
         )
         self.buildSecondaryOptionsZone()
         self.labelDisplay = ttk.Label(self.frameMain)
-        self.labelDisplay.grid(row=3, rowspan=11, column=4, columnspan=4, pady=(0, 5))
+        self.labelDisplay.grid(row=3, rowspan=12, column=4, columnspan=4, pady=(0, 5))
         self.refreshDisplay(getPath('../resource/img/index.png'))
         self.focus()
         self.position_center()
@@ -239,18 +241,41 @@ class App(ttk.Window):
         )
         self.checkRepeat.grid(row=12, column=3, pady=10)
 
+        self.buildShapeZone()
+
         self.processBar = ttk.Progressbar(
             self.frameMain, 
             mode='indeterminate', 
         )
-        self.processBar.grid(row=13, column=0, columnspan=2, pady=10)
+        self.processBar.grid(row=14, column=0, columnspan=2, pady=10)
 
         self.buttonGenerate = ttk.Button(self.frameMain, 
             text='Generate', 
             command=self.onGenerate
         )
-        self.buttonGenerate.grid(row=13, column=2, columnspan=2, pady=(10, 15))
-    
+        self.buttonGenerate.grid(row=14, column=2, columnspan=2, pady=(10, 15))
+
+    def buildShapeZone(self):
+        ttk.Label(
+            self.frameMain,
+            text='Shape',
+            font=self.fontSmall
+        ).grid(row=13, column=0, columnspan=2, pady=10)
+
+        frameShape = ttk.Frame(self.frameMain)
+        frameShape.grid(row=13, column=2, columnspan=2, pady=10, sticky=ttk.W)
+
+        self.radioShape = []
+        for i, text in enumerate(['Rectangle', 'Ellipse']):
+            radio = ttk.Radiobutton(
+                frameShape,
+                text=text,
+                variable=self.shape,
+                value=text
+            )
+            radio.grid(row=0, column=i, sticky=ttk.W, padx=(0, 10))
+            self.radioShape.append(radio)
+
     def onShowAbout(self):
         self.refreshDisplay(getPath('../resource/img/index.png'))
         self.menuBar.entryconfigure(1, state=ttk.DISABLED)
@@ -280,11 +305,22 @@ class App(ttk.Window):
             self.disableMenuMask()
             self.activeEntrySize()
             self.disableCboxContour()
+            self.activeShape()
         else:
             self.activeMenuMask()
             self.disableEntrySize()
+            self.disableShape()
             if not self.rgba.get():
                 self.activeCboxContour()
+
+    def disableShape(self):
+        # Mask 模式下形状由用户提供的蒙版决定，这里的选项没有意义
+        for radio in self.radioShape:
+            radio.configure(state=ttk.DISABLED)
+
+    def activeShape(self):
+        for radio in self.radioShape:
+            radio.configure(state=ttk.ACTIVE)
     
     def onCheckRGBA(self):
         if (not self.rgba.get()) and (self.mode.get() == 'Mask'):
@@ -326,6 +362,7 @@ class App(ttk.Window):
         self.controller.resetOptions()
         self.controller.options.Chinese = True if self.language.get() == 'Chinese' else False
         self.controller.options.repeat = self.repeat.get()
+        self.controller.options.shape = self.shape.get()
         if self.rgba.get():
             self.controller.options.mode = 'RGBA'
             self.controller.options.backgroundColor = None

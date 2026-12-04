@@ -20,4 +20,7 @@ class Options():
 
         self.backgroundColor = None
         self.mode = 'RGBA'
+
+        # 输出形状：'Rectangle' 为矩形（原有行为），'Ellipse' 为椭圆
+        self.shape = 'Rectangle'
         
